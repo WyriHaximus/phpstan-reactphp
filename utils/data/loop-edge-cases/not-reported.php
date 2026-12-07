@@ -33,3 +33,12 @@ NotALoop::get()->futureTick(static fn (): null => null);
 
 $notALoop = new NotALoop();
 $notALoop->futureTick(static fn (): null => null);
+
+function callOnNever(int $value): mixed
+{
+    // PHPStan types $value as never in the default arm, which is still analysed.
+    return match (true) {
+        is_int($value) => null,
+        default => $value->futureTick(static fn (): null => null),
+    };
+}
