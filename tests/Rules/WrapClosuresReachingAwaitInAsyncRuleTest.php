@@ -83,7 +83,7 @@ final class WrapClosuresReachingAwaitInAsyncRuleTest extends RuleTestCase
         $this->analyse($files, $errors);
     }
 
-    /** @return array{0: string, 1: int, 2: string} */
+    /** @return list{string, int, string} */
     private static function err(string $callee, int $line, string $awaiting, string $awaitFile, int $awaitLine): array
     {
         return [
