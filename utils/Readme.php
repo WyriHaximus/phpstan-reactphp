@@ -6,6 +6,7 @@ namespace WyriHaximus\React\PHPStan\Utils;
 
 use RuntimeException;
 
+use function array_combine;
 use function array_map;
 use function count;
 use function dirname;
@@ -100,9 +101,9 @@ final class Readme
     {
         yield self::HEADER_ASYNC;
         yield '';
-        yield 'Every closure calling `React\Async\await` has to be wrapped in `React\Async\async` where that closure is';
-        yield 'defined. Wrapping a closure further up the call stack, or wrapping it after the fact, does not count: by the';
-        yield 'time the closure runs there is no guarantee it is still on the fiber the wrapping set up.';
+        yield 'Wrap every closure calling `React\Async\await` in `React\Async\async` where you define that closure. Wrapping a';
+        yield 'closure further up the call stack, or wrapping it after the fact, does not count: by the time the closure runs';
+        yield 'there is no guarantee that it still runs on the fiber the wrapping set up.';
         yield '';
         yield 'The same goes for closures reaching `React\Async\await` through the methods and functions they call: the';
         yield 'entire call stack starting in the closure runs on the fiber `React\Async\async` sets up, so every closure';
@@ -111,18 +112,18 @@ final class Readme
         yield 'See the [async documentation](https://reactphp.org/async/) and the [react/async](https://github.com/reactphp/async) package.';
         yield '';
         yield '> [!NOTE]';
-        yield '> Analyze the whole codebase (src and tests) so call-graph rules see real paths into `await`.';
+        yield '> Analyze the whole codebase (`src` and `tests`) so call-graph rules see real paths into `await`.';
         yield '';
         yield '### Await inside a non-async closure';
         yield '';
-        yield 'PHPStan reports when `React\Async\await` is called inside a closure that is not wrapped in `React\Async\async` at the';
-        yield 'point where that closure is defined.';
+        yield 'PHPStan reports when you call `React\Async\await` inside a closure without wrapping that closure in';
+        yield '`React\Async\async` at the point where you define it.';
         yield '';
         yield 'Error identifier: `' . self::IDENTIFIER_AWAIT_WITHOUT_ASYNC . '`.';
         yield '';
         yield '### Await reached through the call stack';
         yield '';
-        yield 'PHPStan reports when a non-async closure calls into code that eventually awaits, including through interfaces,';
+        yield 'PHPStan reports when a non-async closure calls into code that leads to an `await`, including through interfaces,';
         yield 'static methods, functions, and constructors. The error tip points at the await site further down the stack.';
         yield '';
         yield 'Error identifier: `' . self::IDENTIFIER_AWAIT_REACHED_WITHOUT_ASYNC . '`.';
@@ -171,8 +172,8 @@ final class Readme
         yield 'Documentation:';
         yield '';
 
-        foreach ($url as $singleUrl) {
-            yield ' * [' . $singleUrl . '](' . $singleUrl . ')';
+        foreach (array_combine($replacement, $url) as $singleReplacement => $singleUrl) {
+            yield ' * [`' . $singleReplacement . '`](' . $singleUrl . ')';
         }
 
         yield '';

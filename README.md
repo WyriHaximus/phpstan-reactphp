@@ -36,7 +36,7 @@ vendor/bin/phpstan
 ```
 
 > [!NOTE]
-> With extension-installer, PHPStan loads this extension automatically. You only need `includes:` when you install without it.
+> With extension-installer, PHPStan loads this extension automatically. Add the `includes:` block when you install without it.
 
 ## Configuration:
 
@@ -76,25 +76,25 @@ parameters:
 
 ## Rules:
 
-### blockingFunctions
+### `blockingFunctions`
 Reports blocking PHP built-ins and points at ReactPHP alternatives. Identifiers look like `wyrihaximus.reactphp.blocking.function.<name>`. The full catalog is under **Functions** below.
 
-### loopStaticProxies
+### `loopStaticProxies`
 Call event loop APIs through static methods on [`React\EventLoop\Loop`](https://github.com/reactphp/event-loop), not via `Loop::get()`. Identifier prefix: `wyrihaximus.reactphp.eventLoop.staticProxy.`.
 
-### loopInstances
+### `loopInstances`
 Do not call loop API methods on a value typed as [`LoopInterface`](https://github.com/reactphp/event-loop/blob/1.x/src/LoopInterface.php). Prefix: `wyrihaximus.reactphp.eventLoop.instance.`.
 
-### passLoopInterface
+### `passLoopInterface`
 Do not pass `LoopInterface` into functions or constructors. Identifier: `wyrihaximus.reactphp.eventLoop.passLoopInterface`.
 
-### loopInterfaceProperties
+### `loopInterfaceProperties`
 Do not declare properties typed as `LoopInterface` (including promoted and trait properties). Identifier: `wyrihaximus.reactphp.eventLoop.propertyLoopInterface`.
 
-### asyncAwaitInClosure
-Every closure that calls `React\Async\await` must be wrapped in `React\Async\async` where that closure is defined. Identifier: `wyrihaximus.reactphp.async.awaitWithoutAsync`.
+### `asyncAwaitInClosure`
+Wrap every closure that calls `React\Async\await` in `React\Async\async` where you define that closure. Identifier: `wyrihaximus.reactphp.async.awaitWithoutAsync`.
 
-### asyncAwaitReachableViaCallStack
+### `asyncAwaitReachableViaCallStack`
 Non-async closures must not reach `await` through the call stack. Identifier: `wyrihaximus.reactphp.async.awaitReachedWithoutAsync`.
 
 See **Event loop** and **Async** later in this file for examples and detail.
@@ -116,7 +116,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
+ * [`React\Filesystem\AdapterInterface::detect`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
 
 
 ## file_get_contents
@@ -131,7 +131,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#getcontents](https://github.com/reactphp/filesystem/?tab=readme-ov-file#getcontents)
+ * [`React\Filesystem\Node\FileInterface::getContents`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#getcontents)
 
 
 ## file_put_contents
@@ -146,7 +146,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#putcontents](https://github.com/reactphp/filesystem/?tab=readme-ov-file#putcontents)
+ * [`React\Filesystem\Node\FileInterface::putContents`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#putcontents)
 
 
 ## fopen
@@ -163,8 +163,8 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#getcontents](https://github.com/reactphp/filesystem/?tab=readme-ov-file#getcontents)
- * [https://reactphp.org/socket/#connect](https://reactphp.org/socket/#connect)
+ * [`React\Filesystem\Node\FileInterface::getContents`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#getcontents)
+ * [`React\Socket\Connector::connect`](https://reactphp.org/socket/#connect)
 
 
 ## fread
@@ -179,7 +179,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/stream/#data-event](https://reactphp.org/stream/#data-event)
+ * [`React\Stream\ReadableStreamInterface::on`](https://reactphp.org/stream/#data-event)
 
 
 ## fwrite
@@ -194,7 +194,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/stream/#write](https://reactphp.org/stream/#write)
+ * [`React\Stream\WritableStreamInterface::write`](https://reactphp.org/stream/#write)
 
 
 ## gethostbyname
@@ -209,7 +209,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/dns/#resolve](https://reactphp.org/dns/#resolve)
+ * [`React\Dns\ResolverInterface::resolve`](https://reactphp.org/dns/#resolve)
 
 
 ## is_dir
@@ -224,7 +224,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
+ * [`React\Filesystem\AdapterInterface::detect`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
 
 
 ## is_file
@@ -239,7 +239,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
+ * [`React\Filesystem\AdapterInterface::detect`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
 
 
 ## is_link
@@ -254,7 +254,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
+ * [`React\Filesystem\AdapterInterface::detect`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#detect)
 
 
 ## mkdir
@@ -269,7 +269,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://github.com/reactphp/filesystem/?tab=readme-ov-file#createdirectory](https://github.com/reactphp/filesystem/?tab=readme-ov-file#createdirectory)
+ * [`React\Filesystem\Node\NotExistInterface::createDirectory`](https://github.com/reactphp/filesystem/?tab=readme-ov-file#createdirectory)
 
 
 ## sleep
@@ -284,7 +284,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/promise-timer/#sleep](https://reactphp.org/promise-timer/#sleep)
+ * [`React\Promise\Timer\sleep`](https://reactphp.org/promise-timer/#sleep)
 
 
 ## time_nanosleep
@@ -299,7 +299,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/promise-timer/#sleep](https://reactphp.org/promise-timer/#sleep)
+ * [`React\Promise\Timer\sleep`](https://reactphp.org/promise-timer/#sleep)
 
 
 ## time_sleep_until
@@ -314,7 +314,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/promise-timer/#sleep](https://reactphp.org/promise-timer/#sleep)
+ * [`React\Promise\Timer\sleep`](https://reactphp.org/promise-timer/#sleep)
 
 
 ## usleep
@@ -329,7 +329,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/promise-timer/#sleep](https://reactphp.org/promise-timer/#sleep)
+ * [`React\Promise\Timer\sleep`](https://reactphp.org/promise-timer/#sleep)
 
 
 ## Event loop:
@@ -349,7 +349,7 @@ Error identifiers use the prefix `wyrihaximus.reactphp.eventLoop.staticProxy.`.
 
 ### Loop instance method calls
 
-PHPStan reports when you invoke loop API methods on a value typed as `React\EventLoop\LoopInterface`, for example `$loop->addTimer(...)` where `$loop` was injected or returned from a factory. Use the matching static proxy on `Loop` instead.
+PHPStan reports when you invoke loop API methods on a value typed as `React\EventLoop\LoopInterface`, for example `$loop->addTimer(...)` where `$loop` comes from injection or a factory. Use the matching static proxy on `Loop` instead.
 
 Error identifiers use the prefix `wyrihaximus.reactphp.eventLoop.instance.`.
 
@@ -361,16 +361,16 @@ Error identifier: `wyrihaximus.reactphp.eventLoop.passLoopInterface`.
 
 ### LoopInterface properties
 
-PHPStan reports when a class or trait declares a property typed as `React\EventLoop\LoopInterface`, including constructor-promoted properties and `@var` annotations on untyped properties. Do not store the loop on the object; use the static proxies on `Loop` where the event loop API is needed.
+PHPStan reports when a class or trait declares a property typed as `React\EventLoop\LoopInterface`, including constructor-promoted properties and `@var` annotations on untyped properties. Do not store the loop on the object; use the static proxies on `Loop` where you need the event loop API.
 
 Error identifier: `wyrihaximus.reactphp.eventLoop.propertyLoopInterface`.
 
 
 ## Async:
 
-Every closure calling `React\Async\await` has to be wrapped in `React\Async\async` where that closure is
-defined. Wrapping a closure further up the call stack, or wrapping it after the fact, does not count: by the
-time the closure runs there is no guarantee it is still on the fiber the wrapping set up.
+Wrap every closure calling `React\Async\await` in `React\Async\async` where you define that closure. Wrapping a
+closure further up the call stack, or wrapping it after the fact, does not count: by the time the closure runs
+there is no guarantee that it still runs on the fiber the wrapping set up.
 
 The same goes for closures reaching `React\Async\await` through the methods and functions they call: the
 entire call stack starting in the closure runs on the fiber `React\Async\async` sets up, so every closure
@@ -379,18 +379,18 @@ leading to an await needs that wrapping.
 See the [async documentation](https://reactphp.org/async/) and the [react/async](https://github.com/reactphp/async) package.
 
 > [!NOTE]
-> Analyze the whole codebase (src and tests) so call-graph rules see real paths into `await`.
+> Analyze the whole codebase (`src` and `tests`) so call-graph rules see real paths into `await`.
 
 ### Await inside a non-async closure
 
-PHPStan reports when `React\Async\await` is called inside a closure that is not wrapped in `React\Async\async` at the
-point where that closure is defined.
+PHPStan reports when you call `React\Async\await` inside a closure without wrapping that closure in
+`React\Async\async` at the point where you define it.
 
 Error identifier: `wyrihaximus.reactphp.async.awaitWithoutAsync`.
 
 ### Await reached through the call stack
 
-PHPStan reports when a non-async closure calls into code that eventually awaits, including through interfaces,
+PHPStan reports when a non-async closure calls into code that leads to an `await`, including through interfaces,
 static methods, functions, and constructors. The error tip points at the await site further down the stack.
 
 Error identifier: `wyrihaximus.reactphp.async.awaitReachedWithoutAsync`.
@@ -407,7 +407,7 @@ Suggested replacement(s):
 
 Documentation:
 
- * [https://reactphp.org/async/#async](https://reactphp.org/async/#async)
+ * [`React\Async\async`](https://reactphp.org/async/#async)
 
 
 ## Contributing:
@@ -419,8 +419,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, `make contrib`, and pull
 
 The MIT License (MIT)
 
-Copyright (c) 2026 Cees-Jan Kiewiet
+Copyright © 2026 Cees-Jan Kiewiet
 
+<!-- vale proselint.CurlyQuotes = NO -->
+<!-- vale write-good = NO -->
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -431,6 +433,7 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
+<!-- vale neighbor.AllCapsProse = NO -->
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -438,3 +441,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<!-- vale neighbor.AllCapsProse = yes -->
+<!-- vale write-good = yes -->
+<!-- vale proselint.CurlyQuotes = yes -->
