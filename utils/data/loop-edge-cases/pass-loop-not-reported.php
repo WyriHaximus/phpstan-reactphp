@@ -25,3 +25,12 @@ $items = [NotALoop::get(), new NotALoop()];
 acceptLoop(...$items);
 
 $partial = acceptLoop(...);
+
+function passNever(int $value): mixed
+{
+    // PHPStan types $value as never in the default arm, which is still analysed.
+    return match (true) {
+        is_int($value) => null,
+        default => acceptLoop($value),
+    };
+}

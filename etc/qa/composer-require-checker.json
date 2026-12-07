@@ -11,7 +11,7 @@
     "PhpParser\\Node\\Name\\FullyQualified",
     "PHPStan\\Analyser\\Scope", "PHPStan\\Collectors\\Collector", "PHPStan\\Node\\CollectedDataNode",
     "PHPStan\\Rules\\IdentifierRuleError", "PHPStan\\Rules\\Rule", "PHPStan\\Rules\\RuleErrorBuilder",
-    "PHPStan\\Type\\ObjectType", "PHPStan\\Type\\Type"
+    "PHPStan\\Type\\NeverType", "PHPStan\\Type\\ObjectType", "PHPStan\\Type\\Type"
   ],
   "php-core-extensions" : [
     "Core",
