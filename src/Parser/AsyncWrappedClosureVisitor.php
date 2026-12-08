@@ -15,8 +15,8 @@ use function count;
 /**
  * This visitor records, for every function call, whether the closure directly around it is wrapped in async.
  *
- * Rules only get handed the node they asked for and have no way to walk up to its parents, so the surrounding context
- * has to be recorded while the file is parsed.
+ * PHPStan hands a rule the node it asked for without a way to walk up to its parents, so this visitor records the
+ * surrounding context while parsing the file.
  */
 final class AsyncWrappedClosureVisitor implements NodeVisitor
 {
@@ -27,8 +27,9 @@ final class AsyncWrappedClosureVisitor implements NodeVisitor
     public const string ATTRIBUTE_ENCLOSING_CLOSURE = 'wyrihaximus.reactphp.async.enclosingClosure';
 
     private const string ATTRIBUTE_WRAPPED_IN_ASYNC = 'wyrihaximus.reactphp.async.wrappedInAsync';
+
     /**
-     * The function likes we're currently inside of, innermost last, holding false for closures and null for named
+     * The function likes we're inside of, innermost last, holding false for closures and null for named
      * functions and methods as those never run inside the fiber of the closure they are declared in.
      *
      * @var list<bool|null>
