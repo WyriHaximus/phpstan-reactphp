@@ -419,7 +419,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, `make contrib`, and pull
 
 The MIT License (MIT)
 
-Copyright © 2026 Cees-Jan Kiewiet
+Copyright © 2027 Cees-Jan Kiewiet
 
 <!-- vale proselint.CurlyQuotes = NO -->
 <!-- vale write-good = NO -->
